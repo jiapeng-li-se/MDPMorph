@@ -1,0 +1,172 @@
+{
+  "environment": "FetchReachDense",
+  "mr_config": "../../mr_config_medium.json",
+  "rules": "rules/suite_rules.json",
+  "original_model": "../../../runs/20260925_090248_v4_seed42/best_model.zip",
+  "original_policy_kind": "sb3",
+  "model_level_manifest": "../../../mutants/model_level/manifest.json",
+  "training_fault_manifest": "../../../mutants/real_faults/manifest.json",
+  "training_fault_roles": [
+    "evaluation_only"
+  ],
+  "expected_model_level_mutants": 80,
+  "expected_training_fault_mutants": 40,
+  "expected_total_mutants": 120,
+  "expected_evaluation_suites": 10,
+  "cases_per_suite": 100,
+  "expected_evaluation_cases": 1000,
+  "output_root": "output",
+  "logs_root": "logs",
+  "runtime_faults": [
+    {
+      "id": "stochastic_policy_L1_seed1",
+      "fault": "stochastic_policy",
+      "severity": 0.0,
+      "seed": 6101
+    },
+    {
+      "id": "stochastic_policy_L1_seed2",
+      "fault": "stochastic_policy",
+      "severity": 0.0,
+      "seed": 6102
+    },
+    {
+      "id": "stochastic_policy_L1_seed3",
+      "fault": "stochastic_policy",
+      "severity": 0.0,
+      "seed": 6103
+    },
+    {
+      "id": "stochastic_policy_L1_seed4",
+      "fault": "stochastic_policy",
+      "severity": 0.0,
+      "seed": 6104
+    },
+    {
+      "id": "stochastic_policy_L1_seed5",
+      "fault": "stochastic_policy",
+      "severity": 0.0,
+      "seed": 6105
+    },
+    {
+      "id": "action_noise_L1_seed1",
+      "fault": "action_noise",
+      "severity": 0.01,
+      "seed": 6101
+    },
+    {
+      "id": "action_noise_L1_seed2",
+      "fault": "action_noise",
+      "severity": 0.01,
+      "seed": 6102
+    },
+    {
+      "id": "action_noise_L1_seed3",
+      "fault": "action_noise",
+      "severity": 0.01,
+      "seed": 6103
+    },
+    {
+      "id": "action_noise_L1_seed4",
+      "fault": "action_noise",
+      "severity": 0.01,
+      "seed": 6104
+    },
+    {
+      "id": "action_noise_L1_seed5",
+      "fault": "action_noise",
+      "severity": 0.01,
+      "seed": 6105
+    },
+    {
+      "id": "action_noise_L2_seed1",
+      "fault": "action_noise",
+      "severity": 0.03,
+      "seed": 6101
+    },
+    {
+      "id": "action_noise_L2_seed2",
+      "fault": "action_noise",
+      "severity": 0.03,
+      "seed": 6102
+    },
+    {
+      "id": "action_noise_L2_seed3",
+      "fault": "action_noise",
+      "severity": 0.03,
+      "seed": 6103
+    },
+    {
+      "id": "action_noise_L2_seed4",
+      "fault": "action_noise",
+      "severity": 0.03,
+      "seed": 6104
+    },
+    {
+      "id": "action_noise_L2_seed5",
+      "fault": "action_noise",
+      "severity": 0.03,
+      "seed": 6105
+    },
+    {
+      "id": "observation_noise_L1_seed1",
+      "fault": "observation_noise",
+      "severity": 0.005,
+      "seed": 6101
+    },
+    {
+      "id": "observation_noise_L1_seed2",
+      "fault": "observation_noise",
+      "severity": 0.005,
+      "seed": 6102
+    },
+    {
+      "id": "observation_noise_L1_seed3",
+      "fault": "observation_noise",
+      "severity": 0.005,
+      "seed": 6103
+    },
+    {
+      "id": "observation_noise_L1_seed4",
+      "fault": "observation_noise",
+      "severity": 0.005,
+      "seed": 6104
+    },
+    {
+      "id": "observation_noise_L1_seed5",
+      "fault": "observation_noise",
+      "severity": 0.005,
+      "seed": 6105
+    },
+    {
+      "id": "observation_noise_L2_seed1",
+      "fault": "observation_noise",
+      "severity": 0.02,
+      "seed": 6101
+    },
+    {
+      "id": "observation_noise_L2_seed2",
+      "fault": "observation_noise",
+      "severity": 0.02,
+      "seed": 6102
+    },
+    {
+      "id": "observation_noise_L2_seed3",
+      "fault": "observation_noise",
+      "severity": 0.02,
+      "seed": 6103
+    },
+    {
+      "id": "observation_noise_L2_seed4",
+      "fault": "observation_noise",
+      "severity": 0.02,
+      "seed": 6104
+    },
+    {
+      "id": "observation_noise_L2_seed5",
+      "fault": "observation_noise",
+      "severity": 0.02,
+      "seed": 6105
+    }
+  ]
+}

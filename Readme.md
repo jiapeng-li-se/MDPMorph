@@ -24,6 +24,24 @@ MDPMorph takes environment and DRL agent as input, samples initial states from t
 
 
 
+## 🔍 SA-TCG
+
+[SA-TCG](./SA-TCG/README.md) extends MDPMorph with simulated annealing for test case generation. It searches for initial states that expose metamorphic relation violations within a fixed evaluation budget. Each evaluation runs one source and follow-up test pair. The search adjusts the weights of output divergence and trajectory diversity as the temperature decreases.
+
+The [experiment code](./SA-TCG/Experiments/) covers CartPole, LunarLander, BipedalWalker, Highway-Parking, HalfCheetah and FetchReachDense. It includes comparisons with random search and a population-based genetic algorithm (PGA), parameter sensitivity analysis, and the SA-TCG\* ablation that disables trajectory diversity.
+
+### Quick check without trained agents
+
+From the repository root, run the following commands in a Python 3.11 environment.
+
+```bash
+cd SA-TCG/Experiments
+python -m pip install numpy pytest
+python -m pytest -q search_baselines/test_sa_tcg.py search_baselines/test_simple_ga.py
+```
+
+The tests check the search budget, objective weights and stopping conditions. Full experiments require environment-specific dependencies, trained agents, mutants, candidate cases and calibrated rules. The source distribution excludes these artifacts and experimental results. See the [SA-TCG setup and experiment guide](./SA-TCG/README.md) for the Windows launchers, input paths and analysis scripts.
+
 ## 🎥 Demo Video
 
 Watch the demo video to better understand how to use MDPMorph.

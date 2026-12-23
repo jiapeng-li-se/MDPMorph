@@ -1,0 +1,27 @@
+{
+  "environment": "FetchReachDense",
+  "protocol": "paper-compatible uniform random baseline for SA-TCG",
+  "mr_config": "../mr_v2/mr_config_medium.json",
+  "rules": "../mr_v2/profiles/medium/rules/suite_rules.json",
+  "evaluation_config": "../mr_v2/profiles/medium/evaluation_config.json",
+  "source_cases": "../mr_v2/candidate_cases/source_test_cases.npz",
+  "candidate_budget": 200,
+  "independent_runs": 10,
+  "seed_base": 930000,
+  "output_root": "output_budget200_stratified24",
+  "logs_root": "logs_budget200_stratified24",
+  "time_budget_seconds": null,
+  "notes": [
+    "The primary stopping budget is 200 candidate-pair evaluations.",
+    "The same deterministic, operator-stratified 24 mutants are used by all methods.",
+    "Set time_budget_seconds only when reproducing a pre-registered wall-clock budget.",
+    "Only active original-agent-fitted MR rules are searched."
+  ],
+  "experiment_profile": "budget200_stratified24",
+  "mutant_selection": {
+    "mode": "stratified_operator_level",
+    "deepmutation_per_operator": 2,
+    "muprl_per_operator_level": 1,
+    "expected_count": 24
+  }
+}

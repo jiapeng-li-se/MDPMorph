@@ -1,0 +1,26 @@
+{
+  "name": "HalfCheetah",
+  "env_id": "HalfCheetah-v5",
+  "env_kwargs": {},
+  "algorithm": "SAC",
+  "model_mutant_loader": "mutation_suite_fetchlike/model_mutants.py",
+  "source_cases": "cases/source_test_cases.npz",
+  "relation_seed": 20261001,
+  "maximum_steps": 1000,
+  "transforms": {
+    "perturbation_fraction": 0.01,
+    "translation_fraction": 0.02,
+    "translation_direction": [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "scale_factor": 1.02
+  },
+  "mr2": {
+    "source_fraction": 1.0,
+    "followup_fraction": 0.5
+  },
+  "v2_note": "Transformation profile selected without querying mutant outputs."
+}

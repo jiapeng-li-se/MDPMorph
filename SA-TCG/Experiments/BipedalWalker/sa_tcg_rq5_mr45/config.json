@@ -1,0 +1,43 @@
+{
+  "environment": "BipedalWalker",
+  "protocol": "RQ5 frozen-parameter diversity ablation",
+  "mr_config": "../mr_v2/mr_config_repeatability.json",
+  "rules": "../mr_v2/profiles/repeatability/rules/suite_rules.json",
+  "evaluation_config": "../mr_v2/profiles/repeatability/evaluation_config.json",
+  "source_cases": "../mr_v2/candidate_cases/source_test_cases.npz",
+  "candidate_budget": 1000,
+  "independent_runs": 1,
+  "seed_base": 930000,
+  "output_root": "output",
+  "logs_root": "logs",
+  "sa_parameters": {
+    "initial_temperature": 1.0,
+    "minimum_temperature": 0.01,
+    "inner_loop": 5,
+    "cooling_rate": null,
+    "neighbor_sample_size": 256,
+    "start_radius_fraction": 0.75,
+    "end_radius_fraction": 0.03,
+    "global_jump_probability": 0.2,
+    "diversity_steps": 8,
+    "avoid_revisits": true,
+    "diversity_weight_initial": 0.25,
+    "diversity_weight_final": 0.0
+  },
+  "parameter_selection": "Scale-free defaults selected without evaluation-mutant outcomes; cooling rate is derived to span exactly the candidate budget.",
+  "experiment_profile": "rq5_repeatability_mr45",
+  "mutant_selection": {
+    "mode": "all"
+  },
+  "method": "SA-TCG",
+  "search_mutant_split": "evaluation",
+  "case_split": "evaluation",
+  "prevalidated_inventory": "../mr_evaluation/output/evaluation_inventory.json",
+  "sa_parameters_by_relation": {},
+  "notes": [
+    "Identical 120 evaluation mutants, evaluation cases, seeds, budget and frozen SA profile for both arms.",
+    "MR4/MR5 use independently seeded transition noise and thresholds calibrated on the original agent with the same repeatability profile.",
+    "Only the diversity objective is removed in SA-TCG*.",
+    "BipedalWalker uses the predeclared balanced SA profile; no evaluation mutants were used for profile selection."
+  ]
+}

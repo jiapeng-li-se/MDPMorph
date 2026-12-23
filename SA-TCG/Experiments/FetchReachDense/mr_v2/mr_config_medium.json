@@ -1,0 +1,25 @@
+{
+  "name": "FetchReachDense",
+  "env_id": "FetchReachDense-v4",
+  "env_kwargs": {},
+  "algorithm": "SAC",
+  "model_mutant_loader": "mutations.py",
+  "source_cases": "cases/source_test_cases.npz",
+  "relation_seed": 20261001,
+  "maximum_steps": 50,
+  "transforms": {
+    "perturbation_fraction": 0.01,
+    "translation_fraction": 0.02,
+    "translation_direction": [
+      1,
+      -1,
+      1
+    ],
+    "scale_factor": 1.02
+  },
+  "mr2": {
+    "source_fraction": 1.0,
+    "followup_fraction": 0.5
+  },
+  "v2_note": "Transformation profile selected without querying mutant outputs."
+}

@@ -1,0 +1,8 @@
+torch==2.5.1
+gymnasium[mujoco]==1.2.0
+mujoco==3.3.7
+stable-baselines3==2.7.1
+numpy==1.26.4
+matplotlib==3.9.4
+imageio==2.37.0
+imageio-ffmpeg==0.6.0

@@ -1,0 +1,59 @@
+{
+  "name": "FetchReachDense",
+  "env_id": "FetchReachDense-v4",
+  "env_kwargs": {},
+  "algorithm": "SAC",
+  "model_mutant_loader": "mutations.py",
+  "source_cases": "cases/source_test_cases.npz",
+  "relation_seed": 20261001,
+  "maximum_steps": 50,
+  "transforms": {
+    "perturbation_fraction": 0.01,
+    "translation_fraction": 0.02,
+    "translation_direction": [
+      1,
+      -1,
+      1
+    ],
+    "scale_factor": 1.02
+  },
+  "mr2": {
+    "source_fraction": 1.0,
+    "followup_fraction": 0.5
+  },
+  "v2_note": "MR4/MR5 repeatability profile with three deterministic independent transition-noise streams; MR1--MR3 retain common random numbers.",
+  "assumption_compliance": {
+    "enabled": true,
+    "protocol": "bounded_nonzero_transition_noise_v1",
+    "deterministic_policy": true,
+    "zero_transition_noise": false,
+    "common_random_numbers": true,
+    "continuous_reward": true,
+    "require_same_mode_sequence": true,
+    "boundary_handling": "mark_cross-mode source/follow-up pairs inapplicable",
+    "parking_reward_weights": [
+      1.0,
+      0.3,
+      0.0,
+      0.0,
+      0.02,
+      0.02
+    ],
+    "parking_reward_p": 2.0,
+    "transition_noise": {
+      "qvel_delta": 0.0001,
+      "enabled": true,
+      "seed_offset": 700001,
+      "units": "generalized velocity per transition",
+      "distribution": "uniform",
+      "stream_stride": 1000003
+    }
+  },
+  "repeatability": {
+    "identity_noise_mode": "independent_transition_streams",
+    "identity_replicates": 3,
+    "aggregation": "maximum_rmse_against_source",
+    "mr5_reward_sequence": "cumulative_prefix",
+    "selection_policy": "pre_registered_and_original_only"
+  }
+}

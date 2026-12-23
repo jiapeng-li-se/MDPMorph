@@ -1,0 +1,85 @@
+{
+  "name": "BipedalWalker",
+  "env_id": "BipedalWalker-v3",
+  "env_kwargs": {
+    "hardcore": false
+  },
+  "algorithm": "SAC",
+  "model_mutant_loader": "mutation_suite_fetchlike/policy_mutants.py",
+  "source_cases": "cases/source_test_cases.npz",
+  "relation_seed": 20261001,
+  "maximum_steps": 1600,
+  "transforms": {
+    "perturbation_fraction": 0.01,
+    "translation_fraction": 0.02,
+    "translation_direction": [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "scale_factor": 1.02
+  },
+  "mr2": {
+    "source_fraction": 1.0,
+    "followup_fraction": 0.5
+  },
+  "v2_note": "MR4/MR5 repeatability profile with three deterministic independent transition-noise streams; MR1--MR3 retain common random numbers.",
+  "normalization": {
+    "absolute_floor": 0.001,
+    "physical_range_floor_fraction": 0.01,
+    "fixed_scale": {
+      "8": 1.0,
+      "13": 1.0,
+      "14": 1.0,
+      "15": 1.0,
+      "16": 1.0,
+      "17": 1.0,
+      "18": 1.0,
+      "19": 1.0,
+      "20": 1.0,
+      "21": 1.0,
+      "22": 1.0,
+      "23": 1.0
+    },
+    "reason": "Prevent binary/contact/lidar and near-constant dimensions from producing 1e5-scale distances."
+  },
+  "assumption_compliance": {
+    "enabled": true,
+    "protocol": "bounded_nonzero_transition_noise_v1",
+    "deterministic_policy": true,
+    "zero_transition_noise": false,
+    "common_random_numbers": true,
+    "continuous_reward": true,
+    "require_same_mode_sequence": true,
+    "boundary_handling": "mark_cross-mode source/follow-up pairs inapplicable",
+    "parking_reward_weights": [
+      1.0,
+      0.3,
+      0.0,
+      0.0,
+      0.02,
+      0.02
+    ],
+    "parking_reward_p": 2.0,
+    "transition_noise": {
+      "torque": 0.1,
+      "enabled": true,
+      "force": [
+        1.0,
+        1.0
+      ],
+      "seed_offset": 700001,
+      "units": "Box2D force and torque per transition",
+      "distribution": "uniform",
+      "stream_stride": 1000003
+    }
+  },
+  "repeatability": {
+    "identity_noise_mode": "independent_transition_streams",
+    "identity_replicates": 3,
+    "aggregation": "maximum_rmse_against_source",
+    "mr5_reward_sequence": "cumulative_prefix",
+    "selection_policy": "pre_registered_and_original_only"
+  }
+}

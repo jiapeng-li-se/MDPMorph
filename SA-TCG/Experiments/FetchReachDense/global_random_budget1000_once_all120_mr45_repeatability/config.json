@@ -1,0 +1,37 @@
+{
+  "environment": "FetchReachDense",
+  "protocol": "uniform random sampling from the pre-registered random-only source-state stratum",
+  "mr_config": "../mr_v2/mr_config_repeatability.json",
+  "rules": "../mr_v2/profiles/repeatability/rules/suite_rules.json",
+  "evaluation_config": "../mr_v2/profiles/repeatability/evaluation_config.json",
+  "source_cases": "../mr_v2/candidate_cases/source_test_cases.npz",
+  "candidate_budget": 1000,
+  "independent_runs": 1,
+  "seed_base": 930000,
+  "output_root": "output_mr45_repeatability",
+  "logs_root": "logs_mr45_repeatability",
+  "time_budget_seconds": null,
+  "notes": [
+    "Samples only cases labelled random in the broad candidate archive.",
+    "Boundary and diversity strata are excluded before sampling.",
+    "Sampling is independent and uniform with replacement within the random stratum.",
+    "The same held-out mutants, MR thresholds, 1,000-pair budget, and seeds are used.",
+    "This is an additional baseline; it does not replace the original Random results.",
+    "This profile is isolated from all budget-200 and legacy output trees.",
+    "Every method uses all 80 DeepMutation and 40 muPRL evaluation mutants.",
+    "The full inventory reuses the SHA-256-verified MR-evaluation manifest.",
+    "Only one pre-registered run is executed for each mutant/MR combination.",
+    "Isolated MR4/MR5 rerun. All three methods share the same repeatability configuration, original-only rules, candidate archive, mutant inventory, seeds and budget. Existing results are untouched."
+  ],
+  "experiment_profile": "mr45_repeatability_all120",
+  "mutant_selection": {
+    "mode": "all"
+  },
+  "method": "GlobalRandom",
+  "sampling_stratum": "random",
+  "sampling_with_replacement": true,
+  "search_mutant_split": "evaluation",
+  "case_split": "evaluation",
+  "prevalidated_inventory": "../mr_evaluation/output/evaluation_inventory.json",
+  "protocol_extension": "MR4/MR5 only; independently seeded transition-noise repeats; 120 held-out evaluation mutants; one run; 1000 candidate-pair budget."
+}

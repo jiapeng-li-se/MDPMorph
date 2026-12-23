@@ -1,0 +1,37 @@
+{
+  "environment": "Highway-Parking",
+  "method": "SimpleGA",
+  "runner_module": "search_baselines.simple_ga_runner",
+  "protocol": "SimpleGA with the common MR violation criterion, the same two-term objective form, and an exact candidate-pair budget",
+  "mr_config": "../mr_v2/mr_config_medium.json",
+  "rules": "../mr_v2/profiles/medium/rules/suite_rules.json",
+  "evaluation_config": "../mr_v2/profiles/medium/evaluation_config.json",
+  "source_cases": "../mr_v2/candidate_cases/source_test_cases.npz",
+  "candidate_budget": 1000,
+  "independent_runs": 1,
+  "seed_base": 930000,
+  "output_root": "output_budget1000_once_all120",
+  "logs_root": "logs_budget1000_once_all120",
+  "algorithm_parameters": {
+    "population_size": 20,
+    "elite_count": 2,
+    "tournament_size": 3,
+    "crossover_probability": 0.8,
+    "mutation_sigma_fraction": 0.05,
+    "diversity_steps": 10
+  },
+  "experiment_profile": "budget1000_once_all120",
+  "mutant_selection": {
+    "mode": "all"
+  },
+  "search_mutant_split": "evaluation",
+  "case_split": "evaluation",
+  "prevalidated_inventory": "../mr_evaluation/output/evaluation_inventory.json",
+  "protocol_extension": "All 120 held-out evaluation mutants; nine MRs; one independent run; at most 1,000 candidate-pair evaluations per search.",
+  "notes": [
+    "This profile is isolated from all budget-200 and legacy output trees.",
+    "Every method uses all 80 DeepMutation and 40 muPRL evaluation mutants.",
+    "The full inventory reuses the SHA-256-verified MR-evaluation manifest.",
+    "Only one pre-registered run is executed for each mutant/MR combination."
+  ]
+}

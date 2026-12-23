@@ -1,0 +1,31 @@
+{
+  "environment": "HalfCheetah",
+  "protocol": "uniform random sampling from the pre-registered random-only source-state stratum",
+  "mr_config": "../mr_v2/mr_config_medium.json",
+  "rules": "../mr_v2/profiles/medium/rules/suite_rules.json",
+  "evaluation_config": "../mr_v2/profiles/medium/evaluation_config.json",
+  "source_cases": "../mr_v2/candidate_cases/source_test_cases.npz",
+  "candidate_budget": 200,
+  "independent_runs": 10,
+  "seed_base": 930000,
+  "output_root": "output_budget200_random_only24",
+  "logs_root": "logs_budget200_random_only24",
+  "time_budget_seconds": null,
+  "notes": [
+    "Samples only cases labelled random in the broad candidate archive.",
+    "Boundary and diversity strata are excluded before sampling.",
+    "Sampling is independent and uniform with replacement within the random stratum.",
+    "The same held-out mutants, MR thresholds, 200-pair budget, and seeds are used.",
+    "This is an additional baseline; it does not replace the original Random results."
+  ],
+  "experiment_profile": "budget200_random_only24",
+  "mutant_selection": {
+    "mode": "stratified_operator_level",
+    "deepmutation_per_operator": 2,
+    "muprl_per_operator_level": 1,
+    "expected_count": 24
+  },
+  "method": "GlobalRandom",
+  "sampling_stratum": "random",
+  "sampling_with_replacement": true
+}
